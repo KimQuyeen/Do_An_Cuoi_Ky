@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.admin.AdminController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="8" right="12" bottom="8" left="12"/>
+            </padding>
+            <children>
+                <Label text="Caro Server Admin"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Label text="• Dashboard"
+                       style="-fx-text-fill: #555;"/>
+
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Label text="Server đang chạy trên cổng 5000"
+                       style="-fx-text-fill: #888; -fx-font-size: 11px;"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="40"/>
+                    </columnConstraints>
+
+                    <!-- Cột 1: Users online -->
+                    <children>
+                        <VBox GridPane.columnIndex="0" spacing="6">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="6">
+                                    <Label text="Người chơi online"
+                                           style="-fx-font-weight: bold;"/>
+                                    <Button text="Làm mới"
+                                            onAction="#onRefreshUsers"/>
+                                </HBox>
+
+                                <ListView fx:id="onlineUsersList"
+                                          prefHeight="350"/>
+                            </children>
+                        </VBox>
+
+                        <!-- Cột 2: Rooms -->
+                        <VBox GridPane.columnIndex="1" spacing="6">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="6">
+                                    <Label text="Danh sách phòng"
+                                           style="-fx-font-weight: bold;"/>
+                                    <Button text="Làm mới"
+                                            onAction="#onRefreshRooms"/>
+                                </HBox>
+
+                                <ListView fx:id="roomListView"
+                                          prefHeight="350"/>
+                            </children>
+                        </VBox>
+
+                        <!-- Cột 3: Chat & Ban -->
+                        <VBox GridPane.columnIndex="2" spacing="8">
+                            <children>
+                                <Label text="Thông báo toàn server"
+                                       style="-fx-font-weight: bold;"/>
+
+                                <TextArea fx:id="broadcastArea"
+                                          promptText="Log thông báo..."
+                                          editable="false"
+                                          prefHeight="180"/>
+
+                                <HBox spacing="6">
+                                    <TextField fx:id="broadcastField"
+                                               promptText="Nội dung thông báo..."/>
+                                    <Button text="Gửi"
+                                            onAction="#onSendBroadcast"/>
+                                </HBox>
+
+                                <Label text="Cảnh báo người chơi"
+                                       style="-fx-font-weight: bold;"/>
+
+                                <HBox spacing="6">
+                                    <TextField fx:id="warnUserField"
+                                               promptText="Username"/>
+                                    <TextField fx:id="warnMessageField"
+                                               promptText="Nội dung cảnh báo"/>
+                                    <Button text="Cảnh báo"
+                                            onAction="#onWarnUser"/>
+                                </HBox>
+
+                                <Label text="Ban người chơi"
+                                       style="-fx-font-weight: bold;"/>
+
+                                <HBox spacing="6">
+                                    <TextField fx:id="banUserField"
+                                               promptText="Username"/>
+                                    <Button text="Ban"
+                                            onAction="#onBanUser"/>
+                                </HBox>
+
+                                <Label fx:id="statusLabel"
+                                       text=""
+                                       style="-fx-text-fill: #555; -fx-font-size: 11px;"/>
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+            </children>
+        </StackPane>
+    </center>
+</BorderPane>

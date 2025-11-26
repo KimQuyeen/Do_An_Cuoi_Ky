@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@styles.css"
+            fx:controller="com.example.controller.LobbyController"
+            styleClass="app-background">
+
+    <!-- Top bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="10"
+              styleClass="topbar">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <children>
+                <Label text="Caro Online"
+                       styleClass="section-title"/>
+
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="• Lobby"
+                           styleClass="section-caption"/>
+                </HBox>
+
+                <HBox HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER" spacing="8">
+                    <StackPane>
+                        <children>
+                            <Label fx:id="usernameLabel"
+                                   styleClass="username-pill"/>
+                        </children>
+                    </StackPane>
+
+                    <Button text="Đăng xuất"
+                            styleClass="secondary-button"
+                            onAction="#onLogoutClicked"/>
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Nội dung chính -->
+    <center>
+        <StackPane>
+            <children>
+                <GridPane hgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="28"/>
+                        <ColumnConstraints percentWidth="72"/>
+                    </columnConstraints>
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <children>
+                        <!-- Panel trái: thông tin, nút -->
+                        <VBox GridPane.columnIndex="0"
+                              spacing="14"
+                              alignment="TOP_CENTER"
+                              styleClass="glass-card-light">
+                            <children>
+                                <VBox spacing="8" alignment="CENTER">
+
+    <Button text="Chơi nhanh"
+            styleClass="primary-button"
+            onAction="#onQuickPlayClicked"
+            maxWidth="Infinity"/>
+                                    <Label text="Thông tin người chơi"
+                                           styleClass="section-title"/>
+                                    <Label text="Trạng thái: Online"
+                                           styleClass="section-caption"/>
+                                </VBox>
+
+                                <VBox spacing="8" alignment="CENTER">
+                                    <Button text="Tạo phòng mới"
+                                            styleClass="primary-button"
+                                            onAction="#onCreateRoomClicked"
+                                            maxWidth="Infinity"/>
+
+                                    <Button text="Làm mới danh sách"
+                                            styleClass="secondary-button"
+                                            onAction="#onRefreshClicked"
+                                            maxWidth="Infinity"/>
+
+                                    <Button text="Vào phòng đã chọn"
+                                            styleClass="primary-button"
+                                            onAction="#onJoinRoomClicked"
+                                            maxWidth="Infinity"/>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Gợi ý"
+                                           styleClass="section-title"/>
+                                    <Label text="• Nhấn 'Tạo phòng mới' để mời bạn bè."
+                                           styleClass="section-caption" wrapText="true"/>
+                                    <Label text="• Chọn phòng rồi bấm 'Vào phòng đã chọn'."
+                                           styleClass="section-caption" wrapText="true"/>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Panel phải: danh sách phòng + chat -->
+                        <VBox GridPane.columnIndex="1"
+                              spacing="10"
+                              alignment="TOP_LEFT"
+                              styleClass="glass-card">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="6">
+                                    <Label text="Danh sách phòng"
+                                           styleClass="section-title"/>
+                                    <Label text="(Online)"
+                                           styleClass="section-caption"/>
+                                </HBox>
+
+                                <Label text="Chọn một phòng để xem chi tiết và tham gia."
+                                       styleClass="section-caption"/>
+
+                                <ListView fx:id="roomListView"
+                                          styleClass="room-list-view"
+                                          focusTraversable="false"
+                                          prefHeight="200"/>
+
+                                <!-- Chat toàn cục -->
+                                <Separator/>
+
+                                <Label text="Chat toàn cục"
+                                       styleClass="section-title"/>
+
+                                <TextArea fx:id="chatArea"
+                                          prefHeight="140"
+                                          editable="false"
+                                          wrapText="true"/>
+
+                                <HBox spacing="8">
+                                    <TextField fx:id="chatInputField"
+                                               promptText="Nhập tin nhắn..."
+                                               HBox.hgrow="ALWAYS"/>
+                                    <Button text="Gửi"
+                                            styleClass="primary-button"
+                                            onAction="#onSendChatClicked"/>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+            </children>
+        </StackPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,16 @@
+com/example/common/JsonUtils.class
+com/example/common/Announcement.class
+com/example/common/RegisterResult.class
+com/example/common/JoinRoomRequest.class
+com/example/common/LoginResult.class
+com/example/common/RegisterRequest.class
+com/example/common/RoomListResult.class
+com/example/common/CreateRoomResult.class
+com/example/common/JoinRoomResult.class
+com/example/common/RoomInfo.class
+com/example/common/CreateRoomRequest.class
+com/example/common/LoginRequest.class
+com/example/common/Message.class
+com/example/common/MessageType.class
+com/example/common/ChatMessage.class
+com/example/common/QuickPlayResult.class
